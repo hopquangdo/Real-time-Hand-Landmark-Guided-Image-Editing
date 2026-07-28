@@ -1,0 +1,20 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Outputs / model cache
+outputs/
+*.png
+*.jpg
+!assets/**
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

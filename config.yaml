@@ -1,0 +1,28 @@
+# Model / server / client parameters. Deployment-specific secrets or endpoints
+# (that change per environment) belong in .env instead — see API_URL there.
+
+server:
+  host: "0.0.0.0"
+  port: 9995
+
+  model_id: "black-forest-labs/FLUX.2-Klein-4B"
+  device: "cuda"
+  torch_dtype: "bfloat16"   # bfloat16 | float16 | float32
+
+  default_strength: 0.4   # lower = keeps original structure/position (face alignment), higher = more freely regenerated
+  default_guidance_scale: 3.5   # ignored by this model (step-distilled), harmless to keep
+  default_num_inference_steps: 2  # step-distilled model — 4-8 steps is the intended range, not 20
+
+client:
+  camera_index: 0
+
+  # Two-hand 'l_shape' frame gesture
+  frame_stability_window: 8       # consecutive frames the corners must hold still
+  frame_stability_threshold_px: 15 # max pixel jitter allowed within the window
+  frame_min_size_px: 60           # minimum rectangle width/height to accept
+  frame_throttle_seconds: 0.5     # min seconds between edit requests while frame is held
+  overlay_max_drift_px: 40        # drop the stale overlay if the quad has moved past this since capture
+
+  # Send only the cropped region around the frame (not the full webcam frame)
+  edit_crop_padding_ratio: 0.15   # extra margin around the quad's bounding box
+  edit_target_size: 384           # long-side px sent to the server, downscaled from the crop
